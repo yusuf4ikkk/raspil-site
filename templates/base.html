@@ -1,0 +1,81 @@
+{% load static ui i18n %}{% get_current_language as LANG %}<!doctype html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{{ site.seo_title }} | {{ site.site_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ site.seo_description }}{% endblock %}">
+  {% if site.seo_keywords %}<meta name="keywords" content="{{ site.seo_keywords }}">{% endif %}
+  <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% for lang in language_links %}<link rel="alternate" hreflang="{{ lang.code }}" href="{{ lang.abs_url }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ default_language_url }}">
+  <meta name="theme-color" content="#F1EEE8">
+  <meta name="format-detection" content="telephone=no">
+
+  {# Open Graph / соцсети #}
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:locale" content="{{ og_locale }}">
+  <meta property="og:site_name" content="{{ site.site_name }}">
+  <meta property="og:title" content="{% block og_title %}{{ site.seo_title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site.seo_description }}{% endblock %}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  {% block og_image %}{% if site.og_image %}{% absolute site.og_image.url as og_img %}{% else %}{% static 'img/og-default.jpg' as og_rel %}{% absolute og_rel as og_img %}{% endif %}
+  <meta property="og:image" content="{{ og_img }}">
+  <meta name="twitter:image" content="{{ og_img }}">{% endblock %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  {% if LANG == "en" %}
+  <link rel="preload" href="{% static 'fonts/geologica-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/onest-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% else %}
+  <link rel="preload" href="{% static 'fonts/geologica-cyrillic-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/onest-cyrillic-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% endif %}
+  <style>
+    {# Geologica, Onest и IBM Plex Mono поддерживают кыргызские буквы ң, ө, ү (набор cyrillic-ext) #}
+    @font-face{font-family:"Geologica";font-style:normal;font-display:swap;font-weight:100 900;src:url("{% static 'fonts/geologica-cyrillic-ext-wght-normal.woff2' %}") format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+    @font-face{font-family:"Geologica";font-style:normal;font-display:swap;font-weight:100 900;src:url("{% static 'fonts/geologica-cyrillic-wght-normal.woff2' %}") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:"Geologica";font-style:normal;font-display:swap;font-weight:100 900;src:url("{% static 'fonts/geologica-latin-wght-normal.woff2' %}") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:100 900;src:url("{% static 'fonts/onest-cyrillic-ext-wght-normal.woff2' %}") format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+    @font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:100 900;src:url("{% static 'fonts/onest-cyrillic-wght-normal.woff2' %}") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:100 900;src:url("{% static 'fonts/onest-latin-wght-normal.woff2' %}") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:400;src:url("{% static 'fonts/plexmono-cyrillic-ext-400.woff2' %}") format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+    @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:400;src:url("{% static 'fonts/plexmono-cyrillic-400.woff2' %}") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:400;src:url("{% static 'fonts/plexmono-latin-400.woff2' %}") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500;src:url("{% static 'fonts/plexmono-cyrillic-ext-500.woff2' %}") format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+    @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500;src:url("{% static 'fonts/plexmono-cyrillic-500.woff2' %}") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500;src:url("{% static 'fonts/plexmono-latin-500.woff2' %}") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:600;src:url("{% static 'fonts/plexmono-cyrillic-ext-600.woff2' %}") format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+    @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:600;src:url("{% static 'fonts/plexmono-cyrillic-600.woff2' %}") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:600;src:url("{% static 'fonts/plexmono-latin-600.woff2' %}") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  </style>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <script>document.documentElement.classList.add("js");</script>
+  {% local_business_jsonld %}
+  {% block extra_head %}{% endblock %}
+  {% include "includes/analytics.html" %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#content">{% translate "Перейти к содержимому" %}</a>
+  {% include "includes/header.html" %}
+
+  <main id="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "includes/footer.html" %}
+  {% include "includes/quick_contact.html" %}
+  {% if not calculator_page %}{% include "includes/assistant.html" %}{% endif %}
+  {% include "includes/lightbox.html" %}
+
+  {% js_messages %}
+  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/assistant.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

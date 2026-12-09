@@ -1,0 +1,9 @@
+{% load i18n %}{% with v=request.resolver_match.view_name %}
+<a href="{% url 'services:list' %}"{% if v == 'services:list' or v == 'services:detail' %} aria-current="page"{% endif %} {{ link_attr }}>{% translate "Услуги" %}</a>
+<a href="{% url 'main:prices' %}"{% if v == 'main:prices' %} aria-current="page"{% endif %} {{ link_attr }}>{% translate "Цены" %}</a>
+<a href="{% url 'main:equipment' %}"{% if v == 'main:equipment' %} aria-current="page"{% endif %} {{ link_attr }}>{% translate "Оборудование" %}</a>
+<a href="{% url 'main:process' %}"{% if v == 'main:process' %} aria-current="page"{% endif %} {{ link_attr }}>{% translate "Как работаем" %}</a>
+<a href="{% url 'portfolio:gallery' %}"{% if v == 'portfolio:gallery' %} aria-current="page"{% endif %} {{ link_attr }}>{% translate "Галерея" %}</a>
+<a href="{% url 'assistant:page' %}"{% if v == 'assistant:page' %} aria-current="page"{% endif %} {{ link_attr }}>{% translate "Калькулятор" %}</a>
+<a href="{% url 'contacts:page' %}"{% if v == 'contacts:page' %} aria-current="page"{% endif %} {{ link_attr }}>{% translate "Контакты" %}</a>
+{% endwith %}

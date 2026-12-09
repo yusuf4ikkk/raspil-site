@@ -1,0 +1,100 @@
+{% load ui i18n %}{% get_current_language as LANG %}
+{# Калькулятор раскроя + ИИ-консультант. inline — встроен в страницу, иначе — выезжающая панель. #}
+<div class="asst{% if inline %} asst--inline{% else %} asst--drawer{% endif %}" data-assistant
+     data-ai="{% if assistant_enabled %}1{% else %}0{% endif %}"
+     {% if STATIC_EXPORT %}data-calc-url="" data-order-url=""{% else %}data-calc-url="{% url 'assistant_api:calc' %}" data-chat-url="{% url 'assistant_api:chat' %}"
+     data-order-url="{% url 'orders:create' %}"{% endif %} data-kerf="{{ CUTTING_KERF_MM }}" data-trim="{{ CUTTING_TRIM_MM }}" data-wa="{{ contacts.whatsapp_url }}" data-lang="{{ LANG }}"
+     {% if not inline %}id="assistant" role="dialog" aria-modal="true" aria-labelledby="asst-title" hidden{% endif %}>
+  {% if not inline %}<div class="asst__scrim" data-asst-close></div>{% endif %}
+  <div class="asst__panel">
+    <header class="asst__head{% if not assistant_enabled %} asst__head--plain{% endif %}">
+      <div class="asst__titles">
+        <p class="asst__kicker">{% translate "Раскрой листа" %}</p>
+        <h2 class="asst__title" id="asst-title">{% if inline %}{% translate "Посчитайте листы" %}{% elif assistant_enabled %}{% translate "Калькулятор и консультант" %}{% else %}{% translate "Калькулятор раскроя" %}{% endif %}</h2>
+      </div>
+      {% if not inline %}<button class="asst__close" type="button" data-asst-close aria-label="{% translate 'Закрыть' %}">{% icon "close" 20 %}</button>{% endif %}
+      {% if assistant_enabled %}
+      <div class="asst__tabs" role="tablist">
+        <button class="asst__tab" type="button" role="tab" aria-selected="true" data-tab="calc">{% icon "grid" 18 %}{% translate "Калькулятор" %}</button>
+        <button class="asst__tab" type="button" role="tab" aria-selected="false" data-tab="chat">{% icon "chat" 18 %}{% translate "Консультант" %}<span class="asst__badge">AI</span></button>
+      </div>
+      {% endif %}
+    </header>
+
+    <div class="asst__body">
+      {# ───────── Калькулятор ───────── #}
+      <section class="asst__pane" data-pane="calc" role="tabpanel">
+        <form class="calc" data-calc-form novalidate>{% csrf_token %}
+          <div class="calc__row">
+            <label class="calc__label" for="calc-format{{ inline|yesno:'-i,' }}">{% translate "Формат листа, мм" %}</label>
+            <div class="calc__format">
+              <select id="calc-format{{ inline|yesno:'-i,' }}" data-calc-format>
+                {% for f in sheet_formats %}<option value="{{ f.length }}x{{ f.width }}">{{ f.length }} × {{ f.width }}</option>{% endfor %}
+                <option value="custom">{% translate "Свой размер" %}</option>
+              </select>
+              <span class="calc__custom" data-calc-custom hidden>
+                <input type="number" inputmode="numeric" min="300" max="6000" placeholder="{% translate 'Длина' %}" aria-label="{% translate 'Длина листа, мм' %}" data-calc-sheet-l>
+                <span aria-hidden="true">×</span>
+                <input type="number" inputmode="numeric" min="300" max="6000" placeholder="{% translate 'Ширина' %}" aria-label="{% translate 'Ширина листа, мм' %}" data-calc-sheet-w>
+              </span>
+            </div>
+          </div>
+
+          <div class="calc__parts">
+            <div class="calc__parts-head" aria-hidden="true">
+              <span>{% translate "Длина" %}</span><span>{% translate "Ширина" %}</span><span>{% translate "Шт." %}</span><span title="{% translate 'Текстура: не поворачивать деталь' %}">{% icon "grain" 16 %}</span><span></span>
+            </div>
+            <ol class="calc__list" data-calc-list></ol>
+            <template data-calc-row>
+              <li class="calc__part">
+                <input type="number" inputmode="numeric" min="20" max="6000" placeholder="720" data-f="length" aria-label="{% translate 'Длина детали, мм' %}">
+                <input type="number" inputmode="numeric" min="20" max="6000" placeholder="560" data-f="width" aria-label="{% translate 'Ширина детали, мм' %}">
+                <input type="number" inputmode="numeric" min="1" max="1000" value="1" data-f="qty" aria-label="{% translate 'Количество' %}">
+                <label class="calc__grain" title="{% translate 'Текстура: не поворачивать деталь' %}"><input type="checkbox" data-f="grain" aria-label="{% translate 'Учитывать направление текстуры' %}"><span>{% icon "grain" 16 %}</span></label>
+                <button class="calc__remove" type="button" data-calc-remove aria-label="{% translate 'Удалить деталь' %}">{% icon "close" 16 %}</button>
+              </li>
+            </template>
+            <div class="calc__tools">
+              <button class="btn btn--ghost btn--sm" type="button" data-calc-add>{% icon "plus" 16 %} {% translate "Деталь" %}</button>
+              <button class="btn-text" type="button" data-calc-paste-toggle aria-expanded="false">{% translate "Вставить списком" %}</button>
+            </div>
+            <div class="calc__paste" data-calc-paste hidden>
+              <label class="calc__label" for="calc-paste{{ inline|yesno:'-i,' }}">{% translate "Каждая деталь с новой строки: длина × ширина — количество" %}</label>
+              <textarea id="calc-paste{{ inline|yesno:'-i,' }}" rows="4" placeholder="720 x 560 - 4&#10;800x400 2&#10;764*100*12"></textarea>
+              <button class="btn btn--ghost btn--sm" type="button" data-calc-paste-apply>{% translate "Добавить в список" %}</button>
+            </div>
+          </div>
+
+          <p class="calc__error" data-calc-error role="alert" hidden></p>
+          <button class="btn btn--primary btn--block" type="submit">{% translate "Рассчитать раскрой" %} {% icon "arrow-right" 18 %}</button>
+          <p class="calc__hint">{% blocktranslate with kerf=CUTTING_KERF_MM trim=CUTTING_TRIM_MM %}Учитываем пропил {{ kerf }} мм и обрезку края листа {{ trim }} мм. Результат — оценка, точную раскладку делает мастер.{% endblocktranslate %}</p>
+        </form>
+        <div class="calc-result" data-calc-result aria-live="polite" data-empty="{% translate 'Здесь появится схема раскроя' %}" hidden></div>
+      </section>
+
+      {# ───────── ИИ-консультант ───────── #}
+      {% if assistant_enabled %}
+      <section class="asst__pane chat" data-pane="chat" role="tabpanel" hidden>
+        <div class="chat__log" data-chat-log aria-live="polite">
+          <div class="msg msg--bot">
+            <p>{% translate "Здравствуйте! Я консультант мастерской. Посчитаю, сколько листов нужно, и отвечу на вопросы о распиле." %}</p>
+            <p>{% translate "Напишите размеры деталей, например: «боковины 720×560 — 4 шт., полки 764×300 — 6 шт.»" %}</p>
+          </div>
+        </div>
+        <div class="chat__chips" data-chat-chips>
+          <button type="button" class="chip" data-chat-suggest>{% translate "Какие материалы вы пилите?" %}</button>
+          <button type="button" class="chip" data-chat-suggest>{% translate "Сколько стоит распил?" %}</button>
+          <button type="button" class="chip" data-chat-suggest>{% translate "Как отправить чертёж?" %}</button>
+        </div>
+        <form class="chat__composer" data-chat-form>
+          <label class="sr-only" for="chat-input{{ inline|yesno:'-i,' }}">{% translate "Ваше сообщение" %}</label>
+          <textarea id="chat-input{{ inline|yesno:'-i,' }}" rows="1" maxlength="1500" placeholder="{% translate 'Напишите размеры или вопрос…' %}" data-chat-input></textarea>
+          <button class="chat__send" type="submit" aria-label="{% translate 'Отправить' %}">{% icon "arrow-up" 20 %}</button>
+        </form>
+        <p class="chat__note">{% translate "Отвечает ИИ. Он может ошибаться — точную цену подтверждает мастер." %}</p>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% assistant_messages %}

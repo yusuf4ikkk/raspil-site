@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block title %}{{ site.faq_title }} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{% translate "Ответы на частые вопросы о распиле ЛДСП и МДФ: материалы, размеры, чертежи, стоимость и сроки." %}{% endblock %}
+{% block extra_head %}{% faq_jsonld faqs %}{% endblock %}
+{% block content %}
+{% include "includes/page_hero.html" with title=site.faq_title %}
+<section class="section section--tight">
+  <div class="container faq__grid">
+    {% include "includes/faq_list.html" %}
+    <aside class="faq__aside reveal">
+      <div class="ask-card">
+        <p>{% translate "Не нашли ответ на свой вопрос?" %}</p>
+        <a class="btn btn--whatsapp btn--sm" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-track="whatsapp">{% icon "whatsapp" 18 %} {% translate "Спросить в WhatsApp" %}</a>
+        {% if contacts.phone_href %}<a class="link-arrow" href="{{ contacts.phone_href }}" data-track="phone">{% icon "phone" 16 %} {{ contacts.phone }}</a>{% endif %}
+      </div>
+    </aside>
+  </div>
+</section>
+{% include "includes/cta_band.html" %}
+{% endblock %}

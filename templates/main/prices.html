@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block title %}{% translate "Цены на распил" %} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{% translate "Стоимость распила ЛДСП, МДФ и мебельных плит. Точную цену заказа называем до начала работы." %}{% endblock %}
+{% block content %}
+{% translate "Цены" as page_title %}{% translate "Цена зависит от материала, количества листов и сложности раскроя. Точную стоимость заказа мы называем до начала работы." as page_lead %}
+{% include "includes/page_hero.html" with title=page_title lead=page_lead %}
+<section class="section section--tight">
+  <div class="container prices">
+    <div class="prices__table reveal">
+      {% if has_prices %}
+        {% include "includes/price_table.html" %}
+      {% else %}
+        <div class="price-empty">
+          <h2 class="note-card__title">{% translate "От чего зависит цена" %}</h2>
+          <ul class="checklist">
+            <li>{% icon "check" 18 %} {% translate "Материал и толщина листа" %}</li>
+            <li>{% icon "check" 18 %} {% translate "Количество листов и деталей" %}</li>
+            <li>{% icon "check" 18 %} {% translate "Количество резов и сложность раскроя" %}</li>
+          </ul>
+          <p class="muted">{% translate "Пришлите размеры — назовём точную стоимость до начала работы." %}</p>
+          <a class="btn btn--ghost" href="{% url 'assistant:page' %}" data-asst-open="calc" style="margin-top:20px">{% icon "grid" 18 %} {% translate "Посчитать листы" %}</a>
+        </div>
+      {% endif %}
+      {% if not has_prices and user.is_staff %}
+      <a class="staff-hint" href="{% url 'admin:main_priceitem_changelist' %}">{% translate "Заполните цены в админке: «Содержимое сайта → Цены» →" %}</a>
+      {% endif %}
+    </div>
+    <aside class="prices__aside reveal">
+      <div class="note-card">
+        <h2 class="note-card__title">{% translate "Как получить точную цену" %}</h2>
+        <ul class="checklist">
+          <li>{% icon "check" 18 %} {% translate "Размеры деталей или чертёж" %}</li>
+          <li>{% icon "check" 18 %} {% translate "Материал, толщина и цвет" %}</li>
+          <li>{% icon "check" 18 %} {% translate "Количество листов или деталей" %}</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--block" href="#order">{% translate "Рассчитать стоимость" %} {% icon "arrow-right" 18 %}</a>
+          <a class="btn btn--whatsapp btn--block" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-track="whatsapp">{% icon "whatsapp" 20 %} {% translate "Спросить цену в WhatsApp" %}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% include "includes/order_section.html" %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% load ui i18n %}
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container cta-band__inner">
+    <div>
+      <h2 class="cta-band__title" id="cta-title">{% translate "Пришлите размеры — посчитаем стоимость" %}</h2>
+      <p class="cta-band__text">{% translate "Подойдёт чертёж, таблица или фото эскиза от руки. Можно прямо в WhatsApp." %}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--primary btn--lg" href="{% url 'orders:create' %}">{% translate "Оставить заявку" %} {% icon "arrow-right" 18 %}</a>
+      <a class="btn btn--whatsapp btn--lg" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-track="whatsapp">{% icon "whatsapp" 22 %} WhatsApp</a>
+    </div>
+  </div>
+</section>

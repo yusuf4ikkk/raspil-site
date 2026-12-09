@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Контакты" %} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{% translate "Адрес, телефон, WhatsApp и график работы мастерской распила." %} {{ contacts.address }}.{% endblock %}
+{% block og_title %}{% translate "Контакты" %} — {{ site.site_name }}{% endblock %}
+{% block content %}
+{% translate "Контакты" as page_title %}
+{% include "includes/page_hero.html" with title=page_title %}
+{% include "includes/contacts_block.html" %}
+{% include "includes/order_section.html" %}
+{% endblock %}

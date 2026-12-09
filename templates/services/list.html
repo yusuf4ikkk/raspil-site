@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Услуги распила и раскроя" %} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{% translate "Распил ЛДСП, МДФ, раскрой мебельных плит и индивидуальный раскрой листовых материалов по размерам клиента." %}{% endblock %}
+{% block og_title %}{% translate "Услуги распила и раскроя" %} — {{ site.site_name }}{% endblock %}
+{% block content %}
+{% translate "Услуги" as page_title %}
+{% include "includes/page_hero.html" with title=page_title lead=site.services_lead %}
+<section class="section section--tight">
+  <div class="container">
+    <div class="services-grid">
+      {% for service in services %}{% include "includes/service_card.html" %}{% empty %}<p class="muted">{% translate "Список услуг скоро появится." %}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% include "includes/order_section.html" %}
+{% endblock %}

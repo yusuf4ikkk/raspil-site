@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block title %}{% translate "Страница не найдена" %} | {{ site.site_name }}{% endblock %}
+{% block robots %}noindex{% endblock %}
+{% block content %}
+<section class="section status-page">
+  <div class="container status-page__inner">
+    <p class="status-page__code">404</p>
+    <h1 class="h1">{% translate "Страница не найдена" %}</h1>
+    <p class="lead">{% translate "Возможно, ссылка устарела. Начните с главной или напишите нам — поможем." %}</p>
+    <div class="btn-row btn-row--center">
+      <a class="btn btn--primary btn--lg" href="{% url 'main:index' %}">{% translate "На главную" %} {% icon "arrow-right" 18 %}</a>
+      <a class="btn btn--whatsapp btn--lg" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener">{% icon "whatsapp" 22 %} WhatsApp</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

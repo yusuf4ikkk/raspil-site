@@ -1,0 +1,15 @@
+{% load ui i18n %}
+{# Телефон: постоянная нижняя панель — клиенты чаще всего пишут и звонят с мобильного #}
+<nav class="action-bar" aria-label="{% translate 'Быстрая связь' %}" data-action-bar>
+  {% if contacts.phone_href %}<a class="action-bar__item" href="{{ contacts.phone_href }}" data-track="phone">{% icon "phone" 20 %}<span>{% translate "Позвонить" %}</span></a>{% endif %}
+  <a class="action-bar__item action-bar__item--wa" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-track="whatsapp">{% icon "whatsapp" 22 %}<span>WhatsApp</span></a>
+  <a class="action-bar__item" href="{% url 'assistant:page' %}" data-asst-open="calc">{% icon "grid" 20 %}<span>{% translate "Расчёт" %}</span></a>
+  <a class="action-bar__item action-bar__item--primary" href="{% url 'orders:create' %}">{% icon "file" 20 %}<span>{% translate "Заявка" %}</span></a>
+</nav>
+{# Компьютер: калькулятор/консультант и WhatsApp в правом нижнем углу #}
+<div class="fab" data-quick-contact>
+  <a class="fab__main" href="{% url 'assistant:page' %}" data-asst-open="{% if assistant_enabled %}chat{% else %}calc{% endif %}">
+    {% if assistant_enabled %}{% icon "chat" 20 %}<span>{% translate "Консультант и расчёт" %}</span>{% else %}{% icon "grid" 20 %}<span>{% translate "Расчёт листов" %}</span>{% endif %}
+  </a>
+  <a class="fab__wa" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" aria-label="{% translate 'Написать в WhatsApp' %}" data-track="whatsapp">{% icon "whatsapp" 24 %}</a>
+</div>

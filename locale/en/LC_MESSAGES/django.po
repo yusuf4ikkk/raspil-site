@@ -1,0 +1,749 @@
+# Переводы интерфейса сайта: English.
+# После правки выполните: python manage.py compile_translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Страница не найдена"
+msgstr "Page not found"
+
+msgid "Возможно, ссылка устарела. Начните с главной или напишите нам — поможем."
+msgstr "The link may be outdated. Start from the home page or message us — we will help."
+
+msgid "На главную"
+msgstr "Go to home page"
+
+msgid "Перейти к содержимому"
+msgstr "Skip to content"
+
+msgid "Контакты"
+msgstr "Contacts"
+
+msgid "Адрес, телефон, WhatsApp и график работы мастерской распила."
+msgstr "Address, phone, WhatsApp and opening hours of the panel cutting workshop."
+
+msgid "Позвонить"
+msgstr "Call"
+
+msgid "Адрес"
+msgstr "Address"
+
+msgid "Построить маршрут"
+msgstr "Get directions"
+
+msgid "Телефон"
+msgstr "Phone"
+
+msgid "График работы"
+msgstr "Opening hours"
+
+msgid "Карта"
+msgstr "Map"
+
+msgid "Услуги"
+msgstr "Services"
+
+msgid "Все услуги"
+msgstr "All services"
+
+msgid "Разделы"
+msgstr "Sections"
+
+msgid "Оборудование"
+msgstr "Equipment"
+
+msgid "Как мы работаем"
+msgstr "How we work"
+
+msgid "Галерея работ"
+msgstr "Work gallery"
+
+msgid "Частые вопросы"
+msgstr "FAQ"
+
+msgid "Оставить заявку"
+msgstr "Submit a request"
+
+msgid "Политика конфиденциальности"
+msgstr "Privacy policy"
+
+msgid "Фотографии скоро появятся."
+msgstr "Photos are coming soon."
+
+msgid "Основное меню"
+msgstr "Main menu"
+
+msgid "Как работаем"
+msgstr "How we work"
+
+msgid "Галерея"
+msgstr "Gallery"
+
+msgid "Вопросы"
+msgstr "FAQ"
+
+msgid "Рассчитать стоимость"
+msgstr "Get a quote"
+
+msgid "Открыть меню"
+msgstr "Open menu"
+
+msgid "Мобильное меню"
+msgstr "Mobile menu"
+
+msgid "Написать в WhatsApp"
+msgstr "Message on WhatsApp"
+
+msgid "Язык сайта"
+msgstr "Site language"
+
+msgid "Просмотр фотографии"
+msgstr "Photo viewer"
+
+msgid "Закрыть"
+msgstr "Close"
+
+msgid "Предыдущее фото"
+msgstr "Previous photo"
+
+msgid "Следующее фото"
+msgstr "Next photo"
+
+msgid "на главную"
+msgstr "home page"
+
+msgid "Не заполняйте это поле"
+msgstr "Leave this field empty"
+
+msgid "Единица измерения"
+msgstr "Unit"
+
+msgid "Перетащите файл сюда"
+msgstr "Drag a file here"
+
+msgid "или нажмите, чтобы выбрать"
+msgstr "or click to choose"
+
+msgid "Убрать файл"
+msgstr "Remove file"
+
+msgid "Отправить заявку"
+msgstr "Send request"
+
+msgid "Стоимость рассчитывается индивидуально — мы свяжемся с вами после изучения заявки."
+msgstr "The price is calculated individually — we will contact you after reviewing your request."
+
+msgid "Заявка"
+msgstr "Request"
+
+msgid "отправлена"
+msgstr "sent"
+
+msgid "Продублировать в WhatsApp"
+msgstr "Also send via WhatsApp"
+
+msgid "Отправить ещё одну"
+msgstr "Send another one"
+
+msgid "до %(mb)s МБ"
+msgstr "up to %(mb)s MB"
+
+msgid "Согласен на обработку персональных данных согласно <a href=\"%(privacy_url)s\" target=\"_blank\">политике конфиденциальности</a>"
+msgstr "I agree to the processing of my personal data in accordance with the <a href=\"%(privacy_url)s\" target=\"_blank\">privacy policy</a>"
+
+msgid "Размеры деталей или чертёж"
+msgstr "Part sizes or a drawing"
+
+msgid "Материал, толщина и цвет"
+msgstr "Material, thickness and colour"
+
+msgid "Количество листов или деталей"
+msgstr "Number of sheets or parts"
+
+msgid "Желаемые сроки"
+msgstr "Preferred deadline"
+
+msgid "Удобнее в мессенджере?"
+msgstr "Prefer a messenger?"
+
+msgid "Навигация"
+msgstr "Breadcrumbs"
+
+msgid "Главная"
+msgstr "Home"
+
+msgid "Заказать"
+msgstr "Order"
+
+msgid "Подробнее"
+msgstr "Learn more"
+
+msgid "Загрузите фото станка в «Настройках сайта» →"
+msgstr "Upload a photo of the machine in “Site settings” →"
+
+msgid "Вся галерея"
+msgstr "Full gallery"
+
+msgid "Не нашли ответ на свой вопрос?"
+msgstr "Didn't find your answer?"
+
+msgid "Спросить в WhatsApp"
+msgstr "Ask on WhatsApp"
+
+msgid "Заявка на распил"
+msgstr "Cutting request"
+
+msgid "Заявка на расчёт"
+msgstr "Quote request"
+
+msgid "Заявка отправлена"
+msgstr "Request sent"
+
+msgid "Заявка №%(id)s"
+msgstr "Request #%(id)s"
+
+msgid "Фотографии оборудования, процесса распила, листовых материалов и готовых деталей."
+msgstr "Photos of our equipment, the cutting process, sheet materials and finished parts."
+
+msgid "Фильтр по категориям"
+msgstr "Filter by category"
+
+msgid "Все"
+msgstr "All"
+
+msgid "Другие услуги"
+msgstr "Other services"
+
+msgid "Услуги распила и раскроя"
+msgstr "Panel cutting services"
+
+msgid "Распил ЛДСП, МДФ, раскрой мебельных плит и индивидуальный раскрой листовых материалов по размерам клиента."
+msgstr "Cutting of chipboard and MDF, furniture board cutting and custom cutting of sheet materials to your sizes."
+
+msgid "Список услуг скоро появится."
+msgstr "The list of services is coming soon."
+
+msgid "Укажите, как к вам обращаться."
+msgstr "Please tell us your name."
+
+msgid "Имя должно содержать хотя бы две буквы."
+msgstr "The name must contain at least two letters."
+
+msgid "Укажите номер телефона для связи."
+msgstr "Please enter a phone number."
+
+msgid "Проверьте номер телефона: в нём должно быть от 9 до 15 цифр."
+msgstr "Check the phone number: it must contain 9 to 15 digits."
+
+msgid "Выберите тип материала."
+msgstr "Please choose a material."
+
+msgid "Укажите количество от 1 до 100 000."
+msgstr "Enter a quantity from 1 to 100,000."
+
+msgid "Нужно согласие на обработку данных, чтобы мы могли связаться с вами."
+msgstr "We need your consent to process your data so we can contact you."
+
+msgid "Файл слишком большой. Максимальный размер — %(mb)s МБ."
+msgstr "The file is too large. Maximum size is %(mb)s MB."
+
+msgid "Сессия устарела. Обновите страницу и отправьте заявку ещё раз."
+msgstr "Your session has expired. Refresh the page and send the request again."
+
+msgid "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp."
+msgstr "Could not send the request. Please try again or message us on WhatsApp."
+
+msgid "Нет связи с сервером. Проверьте интернет или напишите нам в WhatsApp."
+msgstr "No connection to the server. Check your internet or message us on WhatsApp."
+
+msgid "Закрыть меню"
+msgstr "Close menu"
+
+msgid "нажмите, чтобы заменить"
+msgstr "click to replace"
+
+msgid "МБ"
+msgstr "MB"
+
+msgid "КБ"
+msgstr "KB"
+
+msgid "№"
+msgstr "#"
+
+msgid "Согласен на обработку персональных данных"
+msgstr "I agree to the processing of my personal data"
+
+msgid "Как к вам обращаться"
+msgstr "Your name"
+
+msgid "Размеры деталей, толщина и цвет материала, сроки, вопросы…"
+msgstr "Part sizes, material thickness and colour, deadline, questions…"
+
+msgid "Имя"
+msgstr "Name"
+
+msgid "Номер телефона"
+msgstr "Phone number"
+
+msgid "Тип материала"
+msgstr "Material"
+
+msgid "Комментарий"
+msgstr "Comment"
+
+msgid "Чертёж или файл"
+msgstr "Drawing or file"
+
+msgid "Выберите материал"
+msgstr "Choose a material"
+
+msgid "Заявка отклонена."
+msgstr "Request rejected."
+
+msgid "Имя может содержать только буквы, пробелы, дефис и апостроф."
+msgstr "The name may only contain letters, spaces, hyphens and apostrophes."
+
+msgid "Номер может содержать только цифры, пробелы, скобки, дефис и знак +."
+msgstr "The number may only contain digits, spaces, brackets, hyphens and the + sign."
+
+msgid "Комментарий слишком длинный (максимум 2000 символов)."
+msgstr "The comment is too long (2000 characters max)."
+
+msgid "Слишком много ссылок в комментарии."
+msgstr "Too many links in the comment."
+
+msgid "листов"
+msgstr "sheets"
+
+msgid "деталей"
+msgstr "parts"
+
+msgid "не указано"
+msgstr "not specified"
+
+msgid "Здравствуйте! Я оставил(а) заявку №%(id)s на сайте."
+msgstr "Hello! I submitted request #%(id)s on the website."
+
+msgid "Имя: %(name)s"
+msgstr "Name: %(name)s"
+
+msgid "Материал: %(material)s"
+msgstr "Material: %(material)s"
+
+msgid "Количество: %(qty)s"
+msgstr "Quantity: %(qty)s"
+
+msgid "Чертёж приложил(а) к заявке на сайте."
+msgstr "I attached a drawing to the request on the website."
+
+msgid "Файл пустой."
+msgstr "The file is empty."
+
+msgid "Этот тип файла не поддерживается. Подойдут: %(ext)s."
+msgstr "This file type is not supported. Accepted formats: %(ext)s."
+
+msgid "Содержимое файла не соответствует его расширению или файл повреждён."
+msgstr "The file content does not match its extension, or the file is damaged."
+
+msgid "Слишком много заявок подряд. Попробуйте через несколько минут или напишите нам в WhatsApp."
+msgstr "Too many requests in a row. Try again in a few minutes or message us on WhatsApp."
+
+msgid "Проверьте, пожалуйста, поля формы."
+msgstr "Please check the form fields."
+
+msgid "Процесс распила"
+msgstr "Cutting process"
+
+msgid "Материалы"
+msgstr "Materials"
+
+msgid "Готовые детали"
+msgstr "Finished parts"
+
+msgid "Выполненные заказы"
+msgstr "Completed orders"
+
+msgid "Здравствуйте! Интересует услуга: %(service)s"
+msgstr "Hello! I am interested in this service: %(service)s"
+
+msgid "Пришлите размеры — посчитаем стоимость"
+msgstr "Send us your sizes — we will calculate the price"
+
+msgid "Подойдёт чертёж, таблица или фото эскиза от руки. Можно прямо в WhatsApp."
+msgstr "A drawing, a spreadsheet or a photo of a hand sketch will do. You can send it straight to WhatsApp."
+
+msgid "Цены"
+msgstr "Prices"
+
+msgid "от"
+msgstr "from"
+
+msgid "сом"
+msgstr "KGS"
+
+msgid "по запросу"
+msgstr "on request"
+
+msgid "Быстрая связь"
+msgstr "Quick contact"
+
+msgid "Форматно-раскроечный станок для точного распила ЛДСП, МДФ и мебельных плит."
+msgstr "A panel saw for accurate cutting of chipboard, MDF and furniture boards."
+
+msgid "Форматно-раскроечный станок: прямой рез по всей длине, одинаковые размеры деталей и аккуратный край."
+msgstr "A panel saw: a straight cut along the full length, identical part sizes and a clean edge."
+
+msgid "Фото оборудования"
+msgstr "Equipment photos"
+
+msgid "Ответы на частые вопросы о распиле ЛДСП и МДФ: материалы, размеры, чертежи, стоимость и сроки."
+msgstr "Answers to common questions about chipboard and MDF cutting: materials, sizes, drawings, price and timing."
+
+msgid "Точную стоимость заказа называем до начала работы."
+msgstr "We tell you the exact price of your order before starting work."
+
+msgid "Весь прайс"
+msgstr "Full price list"
+
+msgid "Подробнее об оборудовании"
+msgstr "More about our equipment"
+
+msgid "Что прислать для расчёта"
+msgstr "What to send for a quote"
+
+msgid "Все вопросы"
+msgstr "All questions"
+
+msgid "Цены на распил"
+msgstr "Cutting prices"
+
+msgid "Стоимость распила ЛДСП, МДФ и мебельных плит. Точную цену заказа называем до начала работы."
+msgstr "Prices for cutting chipboard, MDF and furniture boards. We tell you the exact price before starting work."
+
+msgid "Цена зависит от материала, количества листов и сложности раскроя. Точную стоимость заказа мы называем до начала работы."
+msgstr "The price depends on the material, the number of sheets and the complexity of the cutting. We tell you the exact price before starting work."
+
+msgid "От чего зависит цена"
+msgstr "What the price depends on"
+
+msgid "Материал и толщина листа"
+msgstr "Material and sheet thickness"
+
+msgid "Количество листов и деталей"
+msgstr "Number of sheets and parts"
+
+msgid "Количество резов и сложность раскроя"
+msgstr "Number of cuts and cutting complexity"
+
+msgid "Пришлите размеры — назовём точную стоимость до начала работы."
+msgstr "Send us your sizes — we will give you the exact price before starting work."
+
+msgid "Заполните цены в админке: «Содержимое сайта → Цены» →"
+msgstr "Fill in prices in the admin: “Site content → Prices” →"
+
+msgid "Как получить точную цену"
+msgstr "How to get an exact price"
+
+msgid "Спросить цену в WhatsApp"
+msgstr "Ask for a price on WhatsApp"
+
+msgid "Как заказать распил: отправьте размеры, согласуйте цену и срок, получите готовые детали."
+msgstr "How to order cutting: send your sizes, agree on the price and timing, and receive finished parts."
+
+msgid "Порядок работы — от ваших размеров до готовых деталей."
+msgstr "Our process — from your sizes to finished parts."
+
+msgid "Чем точнее данные, тем быстрее мы назовём цену и срок."
+msgstr "The more precise the details, the faster we can give you the price and timing."
+
+msgid "Размеры деталей"
+msgstr "Part sizes"
+
+msgid "Длина × ширина в миллиметрах и количество каждой детали."
+msgstr "Length × width in millimetres and the quantity of each part."
+
+msgid "Материал"
+msgstr "Material"
+
+msgid "ЛДСП, МДФ или плита, толщина и цвет (декор)."
+msgstr "Chipboard, MDF or board, thickness and colour (decor)."
+
+msgid "Чертёж — по желанию"
+msgstr "Drawing — optional"
+
+msgid "Карта раскроя, таблица, PDF или фото эскиза от руки."
+msgstr "A cutting plan, a spreadsheet, a PDF or a photo of a hand sketch."
+
+msgid "Калькулятор раскроя ЛДСП онлайн"
+msgstr "Online chipboard cutting calculator"
+
+msgid "Посчитайте, сколько листов ЛДСП или МДФ нужно на ваши детали: схема раскроя, процент отхода, длина кромки. С учётом пропила и обрезки края листа."
+msgstr "Work out how many chipboard or MDF sheets your parts need: cutting layout, waste percentage and edge banding length, allowing for the saw kerf and sheet edge trim."
+
+msgid "Калькулятор раскроя"
+msgstr "Cutting calculator"
+
+msgid "Введите размеры деталей — покажем схему раскроя, количество листов и длину кромки. Расчёт можно сразу отправить мастеру."
+msgstr "Enter your part sizes and we will show the cutting layout, number of sheets and edge banding length. You can send the result straight to the workshop."
+
+msgid "Как считает калькулятор"
+msgstr "How the calculator works"
+
+msgid "Так же, как раскладывает детали оператор форматно-раскроечного станка: каждый рез проходит через лист насквозь."
+msgstr "The same way a panel saw operator lays out parts: every cut runs straight through the whole sheet."
+
+msgid "мм"
+msgstr "mm"
+
+msgid "Пропил"
+msgstr "Saw kerf"
+
+msgid "Ширина реза пилы. Между соседними деталями теряется именно столько материала."
+msgstr "The width of the saw cut. This much material is lost between neighbouring parts."
+
+msgid "Обрезка края"
+msgstr "Edge trim"
+
+msgid "Заводская кромка листа часто со сколами — её срезают с каждой стороны."
+msgstr "The factory edge of a sheet is often chipped, so it is trimmed off on every side."
+
+msgid "Текстура"
+msgstr "Grain"
+
+msgid "Если у декора есть рисунок дерева, отметьте деталь — её не будут поворачивать на листе."
+msgstr "If the decor has a wood grain pattern, mark the part and it will not be rotated on the sheet."
+
+msgid "Раскрой листа"
+msgstr "Sheet cutting"
+
+msgid "Посчитайте листы"
+msgstr "Count your sheets"
+
+msgid "Калькулятор и консультант"
+msgstr "Calculator and assistant"
+
+msgid "Калькулятор"
+msgstr "Calculator"
+
+msgid "Консультант"
+msgstr "Assistant"
+
+msgid "Формат листа, мм"
+msgstr "Sheet size, mm"
+
+msgid "Свой размер"
+msgstr "Custom size"
+
+msgid "Длина"
+msgstr "Length"
+
+msgid "Длина листа, мм"
+msgstr "Sheet length, mm"
+
+msgid "Ширина"
+msgstr "Width"
+
+msgid "Ширина листа, мм"
+msgstr "Sheet width, mm"
+
+msgid "Шт."
+msgstr "Qty"
+
+msgid "Текстура: не поворачивать деталь"
+msgstr "Grain: do not rotate the part"
+
+msgid "Длина детали, мм"
+msgstr "Part length, mm"
+
+msgid "Ширина детали, мм"
+msgstr "Part width, mm"
+
+msgid "Количество"
+msgstr "Quantity"
+
+msgid "Учитывать направление текстуры"
+msgstr "Keep grain direction"
+
+msgid "Удалить деталь"
+msgstr "Remove part"
+
+msgid "Деталь"
+msgstr "Part"
+
+msgid "Вставить списком"
+msgstr "Paste a list"
+
+msgid "Каждая деталь с новой строки: длина × ширина — количество"
+msgstr "One part per line: length × width — quantity"
+
+msgid "Добавить в список"
+msgstr "Add to list"
+
+msgid "Рассчитать раскрой"
+msgstr "Calculate layout"
+
+msgid "Здесь появится схема раскроя"
+msgstr "The cutting layout will appear here"
+
+msgid "Здравствуйте! Я консультант мастерской. Посчитаю, сколько листов нужно, и отвечу на вопросы о распиле."
+msgstr "Hello! I am the workshop's assistant. I can work out how many sheets you need and answer questions about cutting."
+
+msgid "Напишите размеры деталей, например: «боковины 720×560 — 4 шт., полки 764×300 — 6 шт.»"
+msgstr "Send me your part sizes, for example: “sides 720×560 — 4 pcs, shelves 764×300 — 6 pcs”"
+
+msgid "Какие материалы вы пилите?"
+msgstr "Which materials do you cut?"
+
+msgid "Сколько стоит распил?"
+msgstr "How much does cutting cost?"
+
+msgid "Как отправить чертёж?"
+msgstr "How do I send a drawing?"
+
+msgid "Ваше сообщение"
+msgstr "Your message"
+
+msgid "Напишите размеры или вопрос…"
+msgstr "Type sizes or a question…"
+
+msgid "Отправить"
+msgstr "Send"
+
+msgid "Отвечает ИИ. Он может ошибаться — точную цену подтверждает мастер."
+msgstr "Answers come from AI and may contain mistakes. The workshop confirms the exact price."
+
+msgid "Учитываем пропил %(kerf)s мм и обрезку края листа %(trim)s мм. Результат — оценка, точную раскладку делает мастер."
+msgstr "Allows for a %(kerf)s mm saw kerf and %(trim)s mm edge trim. This is an estimate; the operator makes the final layout."
+
+msgid "Расчёт"
+msgstr "Estimate"
+
+msgid "Консультант и расчёт"
+msgstr "Assistant & estimate"
+
+msgid "Расчёт листов"
+msgstr "Sheet calculator"
+
+msgid "Сколько листов нужно?"
+msgstr "How many sheets do you need?"
+
+msgid "Введите размеры деталей — покажем схему раскроя и количество листов."
+msgstr "Enter your part sizes and we will show the cutting layout and number of sheets."
+
+msgid "Посчитать листы"
+msgstr "Count sheets"
+
+msgid "Спросить консультанта"
+msgstr "Ask the assistant"
+
+msgid "Слишком много запросов. Подождите пару минут."
+msgstr "Too many requests. Please wait a couple of minutes."
+
+msgid "Проверьте размеры деталей."
+msgstr "Please check the part sizes."
+
+msgid "Консультант сейчас недоступен. Посчитайте листы в калькуляторе или напишите нам в WhatsApp."
+msgstr "The assistant is unavailable right now. Use the calculator or message us on WhatsApp."
+
+msgid "Вы отправили много сообщений подряд. Напишите нам в WhatsApp — ответим лично."
+msgstr "You have sent a lot of messages in a row. Message us on WhatsApp and we will reply in person."
+
+msgid "Не получилось ответить на этот вопрос. Напишите нам в WhatsApp — мастер ответит лично."
+msgstr "I could not answer that question. Message us on WhatsApp and the workshop will reply in person."
+
+msgid "лист"
+msgstr "sheet"
+
+msgid "листа"
+msgstr "sheets"
+
+msgid "Нужно листов"
+msgstr "Sheets needed"
+
+msgid "Лист"
+msgstr "Sheet"
+
+msgid "формат"
+msgstr "size"
+
+msgid "Использование материала"
+msgstr "Material usage"
+
+msgid "Длина резов"
+msgstr "Total cut length"
+
+msgid "Кромка"
+msgstr "Edge banding"
+
+msgid "Деталей"
+msgstr "Parts"
+
+msgid "м"
+msgstr "m"
+
+msgid "шт."
+msgstr "pcs"
+
+msgid "Не помещаются на лист — уточним у мастера:"
+msgstr "Too large for the sheet, the workshop will advise:"
+
+msgid "Ещё листов на схеме: %(n)s"
+msgstr "More sheets not shown: %(n)s"
+
+msgid "Отправить в заявку"
+msgstr "Add to request"
+
+msgid "Отправить в WhatsApp"
+msgstr "Send via WhatsApp"
+
+msgid "Обсудить с консультантом"
+msgstr "Discuss with the assistant"
+
+msgid "Открыть в калькуляторе"
+msgstr "Open in calculator"
+
+msgid "Добавьте хотя бы одну деталь с длиной и шириной."
+msgstr "Add at least one part with a length and width."
+
+msgid "Размеры деталей — от 20 до 6000 мм, количество — от 1 до 1000."
+msgstr "Part sizes must be 20–6000 mm and quantities 1–1000."
+
+msgid "Не удалось распознать размеры. Пишите так: 720 x 560 - 4"
+msgstr "Could not read the sizes. Write them like this: 720 x 560 - 4"
+
+msgid "Не удалось рассчитать. Проверьте размеры или напишите нам в WhatsApp."
+msgstr "Could not calculate. Check the sizes or message us on WhatsApp."
+
+msgid "Нет связи с сервером. Проверьте интернет."
+msgstr "No connection to the server. Check your internet."
+
+msgid "Консультант считает…"
+msgstr "The assistant is working…"
+
+msgid "Здравствуйте! Посчитал раскрой на сайте:"
+msgstr "Hello! I calculated a cutting layout on your website:"
+
+msgid "Расчёт с сайта:"
+msgstr "Website estimate:"
+
+msgid "оценка"
+msgstr "estimate"
+
+msgid "текстура"
+msgstr "grain"
+
+msgid "Помогите с заказом по этому расчёту:"
+msgstr "Please help me order based on this estimate:"
+
+msgid "Отправьте заказ в WhatsApp"
+msgstr "Send your order via WhatsApp"
+
+msgid "Пришлите размеры деталей, материал и количество — можно фото чертежа или эскиза. Мастер посчитает стоимость и ответит."
+msgstr "Send the part sizes, material and quantity, or a photo of a drawing or sketch. The workshop will work out the price and reply."
+
+msgid "Сначала посчитать листы"
+msgstr "Count sheets first"

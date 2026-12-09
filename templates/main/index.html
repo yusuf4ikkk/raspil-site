@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% load static ui i18n %}
+{% block body_class %}page-home{% endblock %}
+{% block title %}{{ site.seo_title }} | {{ site.site_name }}{% endblock %}
+{% block extra_head %}<link rel="preload" as="image" href="{{ site.hero_image_url }}" fetchpriority="high">{% endblock %}
+
+{% block content %}
+{# ───────────── HERO: фото станка на весь экран ───────────── #}
+<section class="hero{% if not site.hero_image %} hero--illustration{% endif %}" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <img class="hero__img" src="{{ site.hero_image_url }}" alt="{{ site.hero_image_alt }}" width="1920" height="1280" fetchpriority="high" decoding="async">
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      {% if site.hero_eyebrow %}<p class="hero__eyebrow" data-hero-fade>{{ site.hero_eyebrow }}</p>{% endif %}
+      <h1 class="hero__title" id="hero-title" data-hero-fade style="--d:1">{{ site.hero_title }}</h1>
+      <p class="hero__subtitle" data-hero-fade style="--d:2">{{ site.hero_subtitle }}</p>
+      <div class="btn-row hero__actions" data-hero-fade style="--d:3">
+        <a class="btn btn--primary btn--lg" href="#order">{% translate "Рассчитать стоимость" %} {% icon "arrow-right" 18 %}</a>
+        <a class="btn btn--whatsapp btn--lg" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-track="whatsapp">{% icon "whatsapp" 22 %} {% translate "Написать в WhatsApp" %}</a>
+      </div>
+      <ul class="hero__meta" data-hero-fade style="--d:4">
+        {% if contacts.phone_href %}<li>{% icon "phone" 16 %}<a href="{{ contacts.phone_href }}" data-track="phone">{{ contacts.phone }}</a></li>{% endif %}
+        {% if contacts.work_hours_lines %}<li>{% icon "clock" 16 %}<span>{{ contacts.work_hours_lines|first }}</span></li>{% endif %}
+      </ul>
+      {% if not site.hero_image and user.is_staff %}
+      <a class="staff-hint" href="{% url 'admin:main_sitesettings_changelist' %}">{% translate "Загрузите фото станка в «Настройках сайта» →" %}</a>
+      {% endif %}
+    </div>
+
+    {# Калькулятор раскроя — главный инструмент для мебельщика #}
+    <aside class="hero-calc" data-hero-fade style="--d:3" aria-labelledby="hero-calc-title">
+      <svg class="hero-calc__map" viewBox="-42 -34 344 262" aria-hidden="true">
+        <g class="hero-calc__dims">
+          <path d="M0 -18H280M0 -26v16M280 -26v16"/><text x="140" y="-24">2800</text>
+          <path d="M-18 0V207M-26 0h16M-26 207h16"/><text x="-24" y="103.5" transform="rotate(-90 -24 103.5)">2070</text>
+        </g>
+        <rect class="hero-calc__sheet" x="0" y="0" width="280" height="207"/>
+        <g class="hero-calc__parts">
+          <rect x="1" y="1" width="72" height="56" style="--i:0"/><rect x="74.5" y="1" width="72" height="56" style="--i:1"/><rect x="148" y="1" width="72" height="56" style="--i:2"/><rect x="221.5" y="1" width="57.5" height="56" style="--i:3"/>
+          <rect class="b" x="1" y="58.5" width="80" height="56" style="--i:4"/><rect class="b" x="82.5" y="58.5" width="80" height="56" style="--i:5"/><rect class="b" x="164" y="58.5" width="80" height="56" style="--i:6"/>
+          <rect class="c" x="1" y="116" width="76.4" height="30" style="--i:7"/><rect class="c" x="78.9" y="116" width="76.4" height="30" style="--i:8"/><rect class="c" x="156.8" y="116" width="76.4" height="30" style="--i:9"/>
+          <rect class="d" x="1" y="147.5" width="100" height="40" style="--i:10"/><rect class="d" x="102.5" y="147.5" width="100" height="40" style="--i:11"/>
+        </g>
+      </svg>
+      <p class="hero-calc__kicker">{% translate "Калькулятор раскроя" %}</p>
+      <h2 class="hero-calc__title" id="hero-calc-title">{% translate "Сколько листов нужно?" %}</h2>
+      <p class="hero-calc__text">{% translate "Введите размеры деталей — покажем схему раскроя и количество листов." %}</p>
+      <div class="hero-calc__actions">
+        <a class="btn btn--primary" href="{% url 'assistant:page' %}" data-asst-open="calc">{% icon "grid" 18 %} {% translate "Посчитать листы" %}</a>
+        {% if assistant_enabled %}<a class="btn btn--ghost-light" href="{% url 'assistant:page' %}" data-asst-open="chat">{% icon "chat" 18 %} {% translate "Спросить консультанта" %}</a>{% endif %}
+      </div>
+    </aside>
+  </div>
+</section>
+
+{# ───────────── УСЛУГИ ───────────── #}
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <h2 class="h2" id="services-title">{{ site.services_title }}</h2>
+        {% if site.services_lead %}<p class="lead">{{ site.services_lead }}</p>{% endif %}
+      </div>
+      <a class="link-arrow" href="{% url 'services:list' %}">{% translate "Все услуги" %} {% icon "arrow-right" 16 %}</a>
+    </div>
+    <div class="services-grid">
+      {% for service in services %}{% include "includes/service_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ───────────── ЦЕНЫ (если заполнены в админке) ───────────── #}
+{% if price_items %}
+<section class="section section--alt section--tight" aria-labelledby="prices-title">
+  <div class="container prices prices--teaser">
+    <div class="reveal">
+      <h2 class="h2" id="prices-title">{% translate "Цены" %}</h2>
+      <p class="lead">{% translate "Точную стоимость заказа называем до начала работы." %}</p>
+      <a class="link-arrow" href="{% url 'main:prices' %}">{% translate "Весь прайс" %} {% icon "arrow-right" 16 %}</a>
+    </div>
+    <div class="reveal">{% include "includes/price_table.html" %}</div>
+  </div>
+</section>
+{% endif %}
+
+{# ───────────── ПРЕИМУЩЕСТВА ───────────── #}
+<section class="section{% if not price_items %} section--alt{% endif %}" aria-labelledby="adv-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="h2" id="adv-title">{{ site.advantages_title }}</h2>
+    </div>
+    {% include "includes/adv_grid.html" %}
+  </div>
+</section>
+
+{# ───────────── ОБОРУДОВАНИЕ (кратко) ───────────── #}
+<section class="section{% if price_items %} section--alt{% endif %}" aria-labelledby="eq-title">
+  <div class="container equipment__grid">
+    <div class="equipment__media reveal">
+      <div class="frame{% if not site.has_real_machine_photo %} frame--illustration{% endif %}">
+        <img class="frame__img" src="{{ site.equipment_image_url }}" alt="{{ site.equipment_image_alt }}" loading="lazy" width="1200" height="900">
+      </div>
+    </div>
+    <div class="equipment__content reveal">
+      <h2 class="h2" id="eq-title">{{ site.equipment_title }}</h2>
+      <ul class="feature-list feature-list--compact">
+        {% for f in equipment_features|slice:":3" %}
+        <li class="feature"><span class="feature__icon">{% icon "check" 16 %}</span><div><h3 class="feature__title">{{ f.title }}</h3><p class="feature__text">{{ f.text }}</p></div></li>
+        {% endfor %}
+      </ul>
+      <a class="btn btn--ghost" href="{% url 'main:equipment' %}">{% translate "Подробнее об оборудовании" %} {% icon "arrow-right" 18 %}</a>
+    </div>
+  </div>
+</section>
+
+{# ───────────── ПРОЦЕСС ───────────── #}
+<section class="section section--alt" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <h2 class="h2" id="process-title">{{ site.process_title }}</h2>
+      <a class="link-arrow" href="{% url 'main:process' %}">{% translate "Что прислать для расчёта" %} {% icon "arrow-right" 16 %}</a>
+    </div>
+    {% include "includes/steps_list.html" %}
+  </div>
+</section>
+
+{# ───────────── ГАЛЕРЕЯ ───────────── #}
+{% if gallery %}
+<section class="section" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <h2 class="h2" id="gallery-title">{{ site.gallery_title }}</h2>
+        {% if site.gallery_lead %}<p class="lead">{{ site.gallery_lead }}</p>{% endif %}
+      </div>
+      <a class="link-arrow" href="{% url 'portfolio:gallery' %}">{% translate "Вся галерея" %}{% if gallery_total %} · {{ gallery_total }}{% endif %} {% icon "arrow-right" 16 %}</a>
+    </div>
+    {% with images=gallery|slice:":5" %}{% include "includes/gallery_grid.html" with grid_class="gallery-grid--home" %}{% endwith %}
+  </div>
+</section>
+{% endif %}
+
+{# ───────────── ЗАЯВКА ───────────── #}
+{% include "includes/order_section.html" %}
+
+{# ───────────── FAQ (3 вопроса) ───────────── #}
+{% if faqs %}
+<section class="section" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    <div class="faq__aside reveal">
+      <h2 class="h2" id="faq-title">{{ site.faq_title }}</h2>
+      <a class="link-arrow faq__more" href="{% url 'main:faq' %}">{% translate "Все вопросы" %} {% icon "arrow-right" 16 %}</a>
+    </div>
+    {% include "includes/faq_list.html" %}
+  </div>
+</section>
+{% endif %}
+
+{# ───────────── КОНТАКТЫ ───────────── #}
+{% include "includes/contacts_block.html" %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block title %}{{ service.title }} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{{ service.seo_description|default:service.short_description }}{% endblock %}
+{% block og_title %}{{ service.title }} — {{ site.site_name }}{% endblock %}
+{% block og_description %}{{ service.seo_description|default:service.short_description }}{% endblock %}
+{% block og_image %}{% absolute service.image_url as og_img %}<meta property="og:image" content="{{ og_img }}"><meta name="twitter:image" content="{{ og_img }}">{% endblock %}
+{% block content %}
+{% url 'services:list' as list_url %}{% translate "Услуги" as crumb %}
+{% include "includes/page_hero.html" with title=service.title lead=service.short_description crumb_url=list_url crumb_title=crumb %}
+<section class="section section--tight">
+  <div class="container service-detail">
+    <div class="service-detail__media reveal">
+      <div class="frame">
+        <img class="frame__img" src="{{ service.image_url }}" alt="{{ service.image_alt|default:service.title }}" width="1200" height="900">
+      </div>
+    </div>
+    <div class="service-detail__content reveal">
+      <div class="prose">
+        {% for p in paragraphs %}<p>{{ p|linebreaksbr }}</p>{% empty %}<p>{{ service.short_description }}</p>{% endfor %}
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="#order" data-order-service="{{ service.slug }}">{% translate "Заказать" %} {% icon "arrow-right" 18 %}</a>
+        <a class="btn btn--whatsapp btn--lg" href="{{ whatsapp_service_url }}" target="_blank" rel="noopener">{% icon "whatsapp" 22 %} {% translate "Спросить в WhatsApp" %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% include "includes/order_section.html" %}
+{% if others %}
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head reveal"><h2 class="h2">{% translate "Другие услуги" %}</h2></div>
+    <div class="services-grid services-grid--3">
+      {% for service in others %}{% include "includes/service_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

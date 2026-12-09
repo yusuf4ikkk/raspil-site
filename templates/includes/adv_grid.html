@@ -1,0 +1,10 @@
+{% load ui %}
+<div class="adv-grid">
+  {% for adv in advantages %}
+  <article class="adv-card reveal">
+    <div class="adv-card__top"><span class="adv-card__num">{{ forloop.counter|stringformat:"02d" }}</span><span class="adv-card__icon">{% icon adv.icon 22 %}</span></div>
+    <h3 class="adv-card__title">{{ adv.title }}</h3>
+    <p class="adv-card__text">{{ adv.text }}</p>
+  </article>
+  {% endfor %}
+</div>

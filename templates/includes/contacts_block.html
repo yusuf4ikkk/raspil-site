@@ -1,0 +1,44 @@
+{% load ui i18n %}
+<section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+  <div class="container">
+    <div class="contacts__head reveal">
+      <h2 class="h2" id="contacts-title">{{ site.contacts_title }}</h2>
+      {% if site.contacts_lead %}<p class="lead">{{ site.contacts_lead }}</p>{% endif %}
+      <div class="btn-row">
+        <a class="btn btn--whatsapp btn--lg" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-track="whatsapp">{% icon "whatsapp" 22 %} WhatsApp</a>
+        {% if contacts.phone_href %}<a class="btn btn--ghost btn--lg" href="{{ contacts.phone_href }}" data-track="phone">{% icon "phone" 20 %} {% translate "Позвонить" %}</a>{% endif %}
+      </div>
+    </div>
+    <div class="contacts__grid">
+      <div class="contacts__cards">
+        <div class="info-card reveal">
+          <span class="info-card__icon">{% icon "pin" 22 %}</span>
+          <div><h3>{% translate "Адрес" %}</h3><p>{{ contacts.address }}</p>{% if contacts.address_note %}<p class="muted">{{ contacts.address_note }}</p>{% endif %}
+          <a class="link-arrow" href="{{ contacts.map_link }}" target="_blank" rel="noopener">{% translate "Построить маршрут" %} {% icon "arrow-up-right" 15 %}</a></div>
+        </div>
+        <div class="info-card reveal">
+          <span class="info-card__icon">{% icon "phone" 22 %}</span>
+          <div><h3>{% translate "Телефон" %}</h3>
+            {% if contacts.phone_href %}<p><a href="{{ contacts.phone_href }}">{{ contacts.phone }}</a></p>{% endif %}
+            {% if contacts.phone_secondary_href %}<p><a href="{{ contacts.phone_secondary_href }}">{{ contacts.phone_secondary }}</a></p>{% endif %}
+            {% if contacts.email %}<p><a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></p>{% endif %}
+            {% if contacts.telegram or contacts.instagram %}
+            <div class="socials">
+              <a href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% icon "whatsapp" 18 %}</a>
+              {% if contacts.telegram %}<a href="https://t.me/{{ contacts.telegram }}" target="_blank" rel="noopener" aria-label="Telegram">{% icon "telegram" 18 %}</a>{% endif %}
+              {% if contacts.instagram %}<a href="https://instagram.com/{{ contacts.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% icon "instagram" 18 %}</a>{% endif %}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="info-card reveal">
+          <span class="info-card__icon">{% icon "clock" 22 %}</span>
+          <div><h3>{% translate "График работы" %}</h3>{% for line in contacts.work_hours_lines %}<p>{{ line }}</p>{% endfor %}</div>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe src="{{ contacts.map_src }}" title="{% translate 'Карта' %}: {{ contacts.address }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>

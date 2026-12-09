@@ -1,0 +1,5 @@
+Django>=5.2,<5.3
+Pillow>=10.4
+whitenoise>=6.7
+django-modeltranslation>=0.19,<0.20
+anthropic>=2.18,<3

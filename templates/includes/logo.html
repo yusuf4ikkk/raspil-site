@@ -1,0 +1,10 @@
+{% load static i18n %}<a class="logo" href="{% url 'main:index' %}" aria-label="{{ site.site_name }} — {% translate 'на главную' %}">
+  <span class="logo__mark" aria-hidden="true">
+    {# Знак: лист, разрезанный гильотинными резами; одна деталь выделена #}
+    <svg viewBox="0 0 40 40" width="38" height="38" fill="none"><rect x="1.5" y="1.5" width="37" height="37" stroke="currentColor" stroke-width="2.2"/><path d="M24 1.5v37M1.5 16h22.5M24 27h14.5M12 16v22.5" stroke="currentColor" stroke-width="2.2"/><rect x="4.5" y="4.5" width="16.5" height="8.5" fill="#E2561F"/></svg>
+  </span>
+  <span class="logo__text">
+    <span class="logo__name">{{ site.site_name }}</span>
+    {% if site.site_tagline %}<span class="logo__tag">{{ site.site_tagline }}</span>{% endif %}
+  </span>
+</a>

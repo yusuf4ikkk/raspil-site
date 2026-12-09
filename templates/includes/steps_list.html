@@ -1,0 +1,9 @@
+<ol class="steps" style="--count: {{ steps|length }}">
+  {% for step in steps %}
+  <li class="step reveal">
+    <span class="step__num">{{ forloop.counter|stringformat:"02d" }}</span>
+    <h3 class="step__title">{{ step.title }}</h3>
+    {% if step.text %}<p class="step__text">{{ step.text }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>

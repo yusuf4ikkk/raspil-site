@@ -1,0 +1,9 @@
+{% load i18n %}<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="{% translate 'Навигация' %}">
+      <a href="{% url 'main:index' %}">{% translate "Главная" %}</a><span aria-hidden="true">/</span>{% if crumb_url %}<a href="{{ crumb_url }}">{{ crumb_title }}</a><span aria-hidden="true">/</span>{% endif %}<span aria-current="page">{{ title }}</span>
+    </nav>
+    <h1 class="h1 page-hero__title">{{ title }}</h1>
+    {% if lead %}<p class="lead page-hero__lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>

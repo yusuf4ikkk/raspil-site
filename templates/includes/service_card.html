@@ -1,0 +1,14 @@
+{% load ui i18n %}
+<article class="service-card reveal">
+  <a class="service-card__media" href="{{ service.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ service.image_url }}" alt="{{ service.image_alt|default:service.title }}" loading="lazy" decoding="async" width="600" height="450">
+  </a>
+  <div class="service-card__body">
+    <h3 class="service-card__title"><a href="{{ service.get_absolute_url }}">{{ service.title }}</a></h3>
+    <p class="service-card__text">{{ service.short_description }}</p>
+    <div class="service-card__actions">
+      <a class="btn btn--primary btn--sm" href="{% url 'main:index' %}?service={{ service.slug }}#order" data-order-service="{{ service.slug }}">{% translate "Заказать" %}</a>
+      <a class="link-arrow" href="{{ service.get_absolute_url }}">{% translate "Подробнее" %} {% icon "arrow-right" 16 %}</a>
+    </div>
+  </div>
+</article>

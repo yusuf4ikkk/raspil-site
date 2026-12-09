@@ -1,0 +1,19 @@
+{% load i18n %}
+<div class="price-table">
+  {% for item in price_items %}
+  <div class="price-row">
+    <div class="price-row__main">
+      <span class="price-row__title">{{ item.title }}</span>
+      {% if item.note %}<span class="price-row__note">{{ item.note }}</span>{% endif %}
+    </div>
+    <div class="price-row__value">
+      {% if item.price %}
+        <strong>{% if item.price_from %}{% translate "от" %} {% endif %}{{ item.price }} {% translate "сом" %}</strong>
+      {% else %}
+        <strong class="price-row__ask">{% translate "по запросу" %}</strong>
+      {% endif %}
+      {% if item.unit %}<span>{{ item.unit }}</span>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

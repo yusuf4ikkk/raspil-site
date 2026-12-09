@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block title %}{% translate "Калькулятор раскроя ЛДСП онлайн" %} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{% translate "Посчитайте, сколько листов ЛДСП или МДФ нужно на ваши детали: схема раскроя, процент отхода, длина кромки. С учётом пропила и обрезки края листа." %}{% endblock %}
+{% block body_class %}page-calc{% endblock %}
+{% block content %}
+{% translate "Калькулятор раскроя" as page_title %}{% translate "Введите размеры деталей — покажем схему раскроя, количество листов и длину кромки. Расчёт можно сразу отправить мастеру." as page_lead %}
+{% include "includes/page_hero.html" with title=page_title lead=page_lead %}
+<section class="section section--tight calc-page">
+  <div class="container">
+    {% include "includes/assistant.html" with inline=True %}
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="calc-how">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="h2" id="calc-how">{% translate "Как считает калькулятор" %}</h2>
+      <p class="lead">{% translate "Так же, как раскладывает детали оператор форматно-раскроечного станка: каждый рез проходит через лист насквозь." %}</p>
+    </div>
+    <ol class="spec-list reveal">
+      <li class="spec-list__item">
+        <span class="spec-list__value">{{ CUTTING_KERF_MM }}<small>{% translate "мм" %}</small></span>
+        <h3>{% translate "Пропил" %}</h3>
+        <p>{% translate "Ширина реза пилы. Между соседними деталями теряется именно столько материала." %}</p>
+      </li>
+      <li class="spec-list__item">
+        <span class="spec-list__value">{{ CUTTING_TRIM_MM }}<small>{% translate "мм" %}</small></span>
+        <h3>{% translate "Обрезка края" %}</h3>
+        <p>{% translate "Заводская кромка листа часто со сколами — её срезают с каждой стороны." %}</p>
+      </li>
+      <li class="spec-list__item">
+        <span class="spec-list__value">{% icon "grain" 34 %}</span>
+        <h3>{% translate "Текстура" %}</h3>
+        <p>{% translate "Если у декора есть рисунок дерева, отметьте деталь — её не будут поворачивать на листе." %}</p>
+      </li>
+    </ol>
+  </div>
+</section>
+{% include "includes/order_section.html" %}
+{% endblock %}

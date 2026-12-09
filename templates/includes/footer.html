@@ -1,0 +1,45 @@
+{% load ui i18n %}
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        {% include "includes/logo.html" %}
+        {% if site.footer_note %}<p class="footer__note">{{ site.footer_note }}</p>{% endif %}
+        <a class="btn btn--whatsapp btn--sm" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-track="whatsapp">{% icon "whatsapp" 18 %} WhatsApp</a>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__title">{% translate "Услуги" %}</h3>
+        <ul>
+          {% for s in footer_services %}<li><a href="{{ s.get_absolute_url }}">{{ s.title }}</a></li>{% endfor %}
+          <li><a href="{% url 'services:list' %}">{% translate "Все услуги" %}</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__title">{% translate "Разделы" %}</h3>
+        <ul>
+          <li><a href="{% url 'main:prices' %}">{% translate "Цены" %}</a></li>
+          <li><a href="{% url 'assistant:page' %}">{% translate "Калькулятор раскроя" %}</a></li>
+          <li><a href="{% url 'main:equipment' %}">{% translate "Оборудование" %}</a></li>
+          <li><a href="{% url 'main:process' %}">{% translate "Как мы работаем" %}</a></li>
+          <li><a href="{% url 'portfolio:gallery' %}">{% translate "Галерея работ" %}</a></li>
+          <li><a href="{% url 'main:faq' %}">{% translate "Частые вопросы" %}</a></li>
+          <li><a href="{% url 'orders:create' %}">{% translate "Оставить заявку" %}</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__title">{% translate "Контакты" %}</h3>
+        <ul class="footer__contacts">
+          {% if contacts.phone_href %}<li><a href="{{ contacts.phone_href }}">{{ contacts.phone }}</a></li>{% endif %}
+          {% if contacts.email %}<li><a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></li>{% endif %}
+          <li>{{ contacts.address }}</li>
+          {% for line in contacts.work_hours_lines %}<li class="muted">{{ line }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {% now "Y" %} {{ site.site_name }}</span>
+      {% include "includes/lang_switch.html" with extra_class="lang--footer" %}
+      <a href="{% url 'main:privacy' %}">{% translate "Политика конфиденциальности" %}</a>
+    </div>
+  </div>
+</footer>

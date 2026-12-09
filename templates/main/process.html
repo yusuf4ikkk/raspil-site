@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block title %}{{ site.process_title }} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{% translate "Как заказать распил: отправьте размеры, согласуйте цену и срок, получите готовые детали." %}{% endblock %}
+{% block content %}
+{% translate "Порядок работы — от ваших размеров до готовых деталей." as page_lead %}
+{% include "includes/page_hero.html" with title=site.process_title lead=page_lead %}
+<section class="section section--tight">
+  <div class="container">
+    {% include "includes/steps_list.html" %}
+  </div>
+</section>
+<section class="section section--alt section--tight">
+  <div class="container send-grid">
+    <div class="reveal">
+      <h2 class="h2">{% translate "Что прислать для расчёта" %}</h2>
+      <p class="lead send-grid__lead">{% translate "Чем точнее данные, тем быстрее мы назовём цену и срок." %}</p>
+    </div>
+    <ul class="send-list">
+      <li class="send-item reveal"><span class="send-item__icon">{% icon "custom" 22 %}</span><div><h3>{% translate "Размеры деталей" %}</h3><p>{% translate "Длина × ширина в миллиметрах и количество каждой детали." %}</p></div></li>
+      <li class="send-item reveal"><span class="send-item__icon">{% icon "layers" 22 %}</span><div><h3>{% translate "Материал" %}</h3><p>{% translate "ЛДСП, МДФ или плита, толщина и цвет (декор)." %}</p></div></li>
+      <li class="send-item reveal"><span class="send-item__icon">{% icon "file" 22 %}</span><div><h3>{% translate "Чертёж — по желанию" %}</h3><p>{% translate "Карта раскроя, таблица, PDF или фото эскиза от руки." %}</p></div></li>
+    </ul>
+  </div>
+</section>
+{% include "includes/order_section.html" %}
+{% endblock %}

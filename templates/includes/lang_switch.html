@@ -1,0 +1,3 @@
+{% load i18n %}<nav class="lang {{ extra_class }}" aria-label="{% translate 'Язык сайта' %}">
+  {% for lang in language_links %}<a href="{{ lang.url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}" title="{{ lang.name }}"{% if lang.active %} class="is-active" aria-current="true"{% endif %}>{{ lang.short }}</a>{% endfor %}
+</nav>

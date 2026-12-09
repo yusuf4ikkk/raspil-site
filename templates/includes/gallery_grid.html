@@ -1,0 +1,13 @@
+{% load ui i18n %}
+<div class="gallery-grid {{ grid_class }}" data-gallery>
+  {% for img in images %}
+  <a class="gallery-item reveal" href="{{ img.image.url }}" data-lb-item data-category="{{ img.category }}" data-caption="{{ img.title }}">
+    <img src="{{ img.image.url }}" alt="{{ img.alt_text }}" loading="lazy" decoding="async">
+    <span class="gallery-item__overlay">
+      <span class="gallery-item__title">{{ img.title }}</span>
+    </span>
+  </a>
+  {% empty %}
+  <p class="muted">{% translate "Фотографии скоро появятся." %}</p>
+  {% endfor %}
+</div>

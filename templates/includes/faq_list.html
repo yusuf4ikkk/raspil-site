@@ -1,0 +1,9 @@
+{% load ui %}
+<div class="faq__list">
+  {% for item in faqs %}
+  <details class="faq-item reveal" {% if forloop.first %}open{% endif %}>
+    <summary class="faq-item__q"><span>{{ item.question }}</span><span class="faq-item__icon" aria-hidden="true">{% icon "plus" 20 %}</span></summary>
+    <div class="faq-item__a"><div class="faq-item__inner">{{ item.answer|paragraphs }}</div></div>
+  </details>
+  {% endfor %}
+</div>

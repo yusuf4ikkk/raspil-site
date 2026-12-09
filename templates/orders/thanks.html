@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block title %}{% translate "Заявка отправлена" %} | {{ site.site_name }}{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="section status-page">
+  <div class="container status-page__inner reveal">
+    <div class="order-success__icon">{% icon "check" 34 %}</div>
+    <p class="eyebrow">{% blocktranslate with id=order.pk %}Заявка №{{ id }}{% endblocktranslate %}</p>
+    <h1 class="h1">{% translate "Заявка отправлена" %}</h1>
+    <p class="lead">{{ site.order_success_text }}</p>
+    <div class="btn-row btn-row--center">
+      <a class="btn btn--whatsapp btn--lg" href="{{ whatsapp_dup_url }}" target="_blank" rel="noopener">{% icon "whatsapp" 22 %} {% translate "Продублировать в WhatsApp" %}</a>
+      <a class="btn btn--ghost btn--lg" href="{% url 'main:index' %}">{% translate "На главную" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

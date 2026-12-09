@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Заявка на распил" %} | {{ site.site_name }}{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block content %}
+{% translate "Заявка на расчёт" as page_title %}
+{% include "includes/page_hero.html" with title=page_title %}
+{% include "includes/order_section.html" %}
+{% endblock %}

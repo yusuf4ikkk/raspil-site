@@ -1,0 +1,36 @@
+{% load ui i18n %}
+<section class="section order" id="order" aria-labelledby="order-title">
+  <div class="container order__grid">
+    <div class="order__intro reveal">
+      <h2 class="h2" id="order-title">{{ site.order_title }}</h2>
+      <p class="lead">{{ site.order_lead }}</p>
+      <ul class="checklist">
+        <li>{% icon "check" 18 %} {% translate "Размеры деталей или чертёж" %}</li>
+        <li>{% icon "check" 18 %} {% translate "Материал, толщина и цвет" %}</li>
+        <li>{% icon "check" 18 %} {% translate "Количество листов или деталей" %}</li>
+        <li>{% icon "check" 18 %} {% translate "Желаемые сроки" %}</li>
+      </ul>
+      {% if not STATIC_EXPORT %}
+      <div class="order__alt">
+        <span class="order__alt-label">{% translate "Удобнее в мессенджере?" %}</span>
+        <a class="btn btn--whatsapp" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-track="whatsapp">{% icon "whatsapp" 20 %} {% translate "Написать в WhatsApp" %}</a>
+      </div>
+      {% endif %}
+    </div>
+    <div class="order__card reveal">
+      {% if STATIC_EXPORT %}
+      <div class="order-static">
+        <h3 class="order-static__title">{% translate "Отправьте заказ в WhatsApp" %}</h3>
+        <p class="muted">{% translate "Пришлите размеры деталей, материал и количество — можно фото чертежа или эскиза. Мастер посчитает стоимость и ответит." %}</p>
+        <div class="order-static__actions">
+          <a class="btn btn--whatsapp btn--lg" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-track="whatsapp">{% icon "whatsapp" 22 %} {% translate "Написать в WhatsApp" %}</a>
+          {% if contacts.phone_href %}<a class="btn btn--ghost btn--lg" href="{{ contacts.phone_href }}" data-track="phone">{% icon "phone" 20 %} {{ contacts.phone }}</a>{% endif %}
+          <a class="btn-text" href="{% url 'assistant:page' %}" data-asst-open="calc">{% translate "Сначала посчитать листы" %}</a>
+        </div>
+      </div>
+      {% else %}
+      {% include "includes/order_form.html" %}
+      {% endif %}
+    </div>
+  </div>
+</section>

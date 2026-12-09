@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block title %}{% translate "Оборудование" %} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{% translate "Форматно-раскроечный станок для точного распила ЛДСП, МДФ и мебельных плит." %}{% endblock %}
+{% block content %}
+{% translate "Оборудование" as page_title %}
+{% translate "Форматно-раскроечный станок: прямой рез по всей длине, одинаковые размеры деталей и аккуратный край." as page_lead %}
+{% include "includes/page_hero.html" with title=page_title lead=page_lead %}
+<section class="section section--tight">
+  <div class="container equipment__grid">
+    <div class="equipment__media reveal">
+      <div class="frame{% if not site.has_real_machine_photo %} frame--illustration{% endif %}">
+        <img class="frame__img" src="{{ site.equipment_image_url }}" alt="{{ site.equipment_image_alt }}" width="1200" height="900">
+      </div>
+    </div>
+    <div class="equipment__content">
+      <div class="equipment__text equipment__text--first reveal">{{ site.equipment_text|paragraphs }}</div>
+      <ul class="feature-list">
+        {% for f in equipment_features %}
+        <li class="feature reveal">
+          <span class="feature__icon">{% icon "check" 16 %}</span>
+          <div><h2 class="feature__title">{{ f.title }}</h2><p class="feature__text">{{ f.text }}</p></div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% if advantages %}
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head reveal"><h2 class="h2">{{ site.advantages_title }}</h2></div>
+    {% include "includes/adv_grid.html" %}
+  </div>
+</section>
+{% endif %}
+{% if gallery %}
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <h2 class="h2">{% translate "Фото оборудования" %}</h2>
+      <a class="link-arrow" href="{% url 'portfolio:gallery' %}">{% translate "Вся галерея" %} {% icon "arrow-right" 16 %}</a>
+    </div>
+    {% with images=gallery %}{% include "includes/gallery_grid.html" with grid_class="gallery-grid--row" %}{% endwith %}
+  </div>
+</section>
+{% endif %}
+{% include "includes/cta_band.html" %}
+{% endblock %}

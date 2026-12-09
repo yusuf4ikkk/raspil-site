@@ -1,0 +1,96 @@
+{% load ui i18n %}
+<form class="order-form" method="post" action="{% url 'orders:create' %}" enctype="multipart/form-data" novalidate data-order-form data-max-mb="{{ max_file_mb }}">
+  {% csrf_token %}
+  {{ order_form.service }}
+  <div class="hp-wrap" aria-hidden="true"><label>{% translate "Не заполняйте это поле" %}{{ order_form.website }}</label></div>
+
+  <div class="form-alert" data-form-alert role="alert" {% if not order_form.non_field_errors %}hidden{% endif %}>
+    {% for e in order_form.non_field_errors %}{{ e }}{% endfor %}
+  </div>
+
+  <div class="form-grid">
+    {% with f=order_form.name %}
+    <div class="field{% if f.errors %} has-error{% endif %}" data-field="name">
+      <label class="field__label" for="{{ f.id_for_label }}">{{ f.label }} <span class="req" aria-hidden="true">*</span></label>
+      {{ f }}
+      <p class="field__error" data-error-for="name">{{ f.errors|first|default:"" }}</p>
+    </div>
+    {% endwith %}
+    {% with f=order_form.phone %}
+    <div class="field{% if f.errors %} has-error{% endif %}" data-field="phone">
+      <label class="field__label" for="{{ f.id_for_label }}">{{ f.label }} <span class="req" aria-hidden="true">*</span></label>
+      {{ f }}
+      <p class="field__error" data-error-for="phone">{{ f.errors|first|default:"" }}</p>
+    </div>
+    {% endwith %}
+    {% with f=order_form.material %}
+    <div class="field field--select{% if f.errors %} has-error{% endif %}" data-field="material">
+      <label class="field__label" for="{{ f.id_for_label }}">{{ f.label }} <span class="req" aria-hidden="true">*</span></label>
+      {{ f }}
+      <p class="field__error" data-error-for="material">{{ f.errors|first|default:"" }}</p>
+    </div>
+    {% endwith %}
+    <div class="field{% if order_form.quantity.errors %} has-error{% endif %}" data-field="quantity">
+      <label class="field__label" for="{{ order_form.quantity.id_for_label }}">{{ order_form.quantity.label }}</label>
+      <div class="qty">
+        {{ order_form.quantity }}
+        <div class="segmented" role="radiogroup" aria-label="{% translate 'Единица измерения' %}">
+          {% for radio in order_form.quantity_unit %}
+            <label class="segmented__item">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+      <p class="field__error" data-error-for="quantity">{{ order_form.quantity.errors|first|default:"" }}</p>
+    </div>
+    {% with f=order_form.comment %}
+    <div class="field field--full{% if f.errors %} has-error{% endif %}" data-field="comment">
+      <label class="field__label" for="{{ f.id_for_label }}">{{ f.label }}</label>
+      {{ f }}
+      <p class="field__error" data-error-for="comment">{{ f.errors|first|default:"" }}</p>
+    </div>
+    {% endwith %}
+    {% with f=order_form.attachment %}
+    <div class="field field--full{% if f.errors %} has-error{% endif %}" data-field="attachment">
+      <span class="field__label">{{ f.label }}</span>
+      <label class="dropzone" for="{{ f.id_for_label }}" data-dropzone>
+        {{ f }}
+        <span class="dropzone__icon">{% icon "upload" 22 %}</span>
+        <span class="dropzone__text" data-dropzone-text>
+          <strong>{% translate "Перетащите файл сюда" %}</strong> {% translate "или нажмите, чтобы выбрать" %}
+          <small>{{ allowed_extensions }} · {% blocktranslate with mb=max_file_mb %}до {{ mb }} МБ{% endblocktranslate %}</small>
+        </span>
+        <button class="dropzone__clear" type="button" aria-label="{% translate 'Убрать файл' %}" data-dropzone-clear hidden>{% icon "close" 18 %}</button>
+      </label>
+      <p class="field__error" data-error-for="attachment">{{ f.errors|first|default:"" }}</p>
+    </div>
+    {% endwith %}
+  </div>
+
+  <div class="field field--consent{% if order_form.consent.errors %} has-error{% endif %}" data-field="consent">
+    <label class="checkbox">
+      {{ order_form.consent }}
+      <span class="checkbox__box">{% icon "check" 14 %}</span>
+      <span>{% url 'main:privacy' as privacy_url %}{% blocktranslate %}Согласен на обработку персональных данных согласно <a href="{{ privacy_url }}" target="_blank">политике конфиденциальности</a>{% endblocktranslate %}</span>
+    </label>
+    <p class="field__error" data-error-for="consent">{{ order_form.consent.errors|first|default:"" }}</p>
+  </div>
+
+  <div class="order-form__footer">
+    <button class="btn btn--primary btn--lg" type="submit" data-submit>
+      <span class="btn__label">{% translate "Отправить заявку" %}</span>
+      <span class="btn__spinner" aria-hidden="true"></span>
+      {% icon "arrow-right" 18 "btn__arrow" %}
+    </button>
+    <p class="order-form__note">{% translate "Стоимость рассчитывается индивидуально — мы свяжемся с вами после изучения заявки." %}</p>
+  </div>
+</form>
+
+<div class="order-success" data-order-success hidden tabindex="-1">
+  <div class="order-success__icon">{% icon "check" 34 %}</div>
+  <h3 class="order-success__title">{% translate "Заявка" %} <span data-order-number></span> {% translate "отправлена" %}</h3>
+  <p class="order-success__text" data-success-text>{{ site.order_success_text }}</p>
+  <div class="order-success__actions">
+    <a class="btn btn--whatsapp" href="{{ contacts.whatsapp_url }}" target="_blank" rel="noopener" data-success-whatsapp data-track="whatsapp">{% icon "whatsapp" 20 %} {% translate "Продублировать в WhatsApp" %}</a>
+    <button class="btn btn--ghost" type="button" data-order-again>{% translate "Отправить ещё одну" %}</button>
+  </div>
+</div>

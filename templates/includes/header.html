@@ -1,0 +1,27 @@
+{% load ui i18n %}
+<header class="header{% if is_home %} header--over-hero{% endif %}" data-header>
+  <div class="container header__inner">
+    {% include "includes/logo.html" %}
+    <nav class="nav" aria-label="{% translate 'Основное меню' %}">
+      {% include "includes/nav_links.html" %}
+    </nav>
+    <div class="header__actions">
+      {% include "includes/lang_switch.html" with extra_class="lang--header" %}
+      {% if contacts.phone_href %}<a class="header__phone" href="{{ contacts.phone_href }}" data-track="phone">{% icon "phone" 16 %}<span>{{ contacts.phone }}</span></a>{% endif %}
+      <a class="btn btn--primary btn--sm header__cta" href="{% url 'orders:create' %}">{% translate "Рассчитать стоимость" %}</a>
+      <button class="burger" type="button" aria-label="{% translate 'Открыть меню' %}" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-menu aria-hidden="true">
+  <nav class="mobile-menu__nav" aria-label="{% translate 'Мобильное меню' %}">
+    {% include "includes/nav_links.html" with link_attr="data-menu-link" %}
+  </nav>
+  <div class="mobile-menu__actions">
+    {% include "includes/lang_switch.html" with extra_class="lang--menu" %}
+    {% if contacts.work_hours_lines %}<p class="mobile-menu__hours">{% icon "clock" 16 %} {{ contacts.work_hours_lines|join:" · " }}</p>{% endif %}
+  </div>
+</div>
