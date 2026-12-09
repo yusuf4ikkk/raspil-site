@@ -284,3 +284,26 @@ static/fonts   шрифты Geologica, Onest и IBM Plex Mono (локально,
 - **Карта пустая:** укажите адрес или координаты в «Контактной информации». Можно вставить свою ссылку
   встраивания из Google Maps или конструктора Яндекс Карт в поле «Своя ссылка для встраивания карты».
 - **Порт занят:** `python manage.py runserver 8080`.
+
+## Статическая версия на GitHub Pages
+
+Сайт опубликован как витрина: https://yusuf4ikkk.github.io/raspil-site/
+
+GitHub Pages не запускает Python, поэтому там работает статическая копия сайта:
+калькулятор раскроя считает прямо в браузере, а вместо формы заявки — кнопки WhatsApp и телефона.
+Админки, формы заявки и ИИ-консультанта в этой версии нет — для них нужен хостинг с Python
+(Render, Railway, PythonAnywhere и т. п.).
+
+Как обновить витрину после правок в админке или коде:
+
+```
+python manage.py export_static --base raspil-site --site-url https://yusuf4ikkk.github.io
+cd dist
+git init -b gh-pages
+git add -A
+git commit -m "Обновление сайта"
+git remote add origin https://github.com/yusuf4ikkk/raspil-site.git
+git push -f origin gh-pages
+```
+
+Папка `dist/` каждый раз собирается заново и в основной репозиторий не попадает.
